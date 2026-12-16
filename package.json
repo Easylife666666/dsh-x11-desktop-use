@@ -1,6 +1,6 @@
 {
   "name": "@local/x11-desktop-use",
-  "version": "0.1.1-alpha",
+  "version": "1.0.0",
   "private": true,
   "description": "X11-only desktop tools (ffmpeg screenshots and xdotool mouse/keyboard input) with a bundled skill",
   "license": "MIT",

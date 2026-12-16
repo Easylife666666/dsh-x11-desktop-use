@@ -21,10 +21,10 @@
 dsh plugin --profile web add github:Easylife666666/dsh-x11-desktop-use
 ```
 
-固定到当前 alpha：
+固定到当前版本：
 
 ```bash
-dsh plugin --profile web add github:Easylife666666/dsh-x11-desktop-use#v0.1.1-alpha
+dsh plugin --profile web add github:Easylife666666/dsh-x11-desktop-use#v1.0.0
 ```
 
 该 bundle 挂载 `@deepseek-ai/dsh-computer-use`，在该服务中注册 `x11-desktop-use` provider，并注册 `x11-desktop-use` 技能；技能描述了“检查 → 截图 → 预览 → 操作 → 验证”的循环、坐标换算、安全规则，以及工具不可用时的 shell 回退方式。
