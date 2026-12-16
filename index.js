@@ -240,6 +240,26 @@ function formatScreenshot(value) {
   return lines.join('\n')
 }
 
+function formatPreview(value) {
+  const { image, region, target, screenWidth, screenHeight } = value
+  const scaleX = region.width / image.width
+  const scaleY = region.height / image.height
+  const lines = [
+    `X11 preview. Screen: ${screenWidth}x${screenHeight} px.`,
+    `Crop region: x=${region.x}, y=${region.y}, ${region.width}x${region.height} px.`,
+    `Target: screen pixel (${target.x}, ${target.y}), marked with a red crosshair. Attached image: ${image.width}x${image.height} px.`,
+  ]
+  if (Math.abs(scaleX - 1) > 0.001 || Math.abs(scaleY - 1) > 0.001) {
+    lines.push(
+      `Image-to-screen mapping: screenX = ${region.x} + imageX * ${scaleX.toFixed(4)}, screenY = ${region.y} + imageY * ${scaleY.toFixed(4)}.`,
+    )
+  } else {
+    lines.push(`Image-to-screen mapping: screenX = ${region.x} + imageX, screenY = ${region.y} + imageY.`)
+  }
+  lines.push('The pointer was not moved and nothing was clicked. Confirm the crosshair is on the target, then call x11_click with the screen pixel coordinates.')
+  return lines.join('\n')
+}
+
 // ---------------------------------------------------------------------------
 // Plugin
 // ---------------------------------------------------------------------------
@@ -522,6 +542,106 @@ export function apply(ctx) {
         'click', '--repeat', String(amount), '--delay', '50', direction === 'up' ? '4' : '5',
       ], { signal: exec.signal })
       return { direction, amount }
+    },
+  })
+
+  ctx.tools.register({
+    name: 'x11_preview',
+    description: 'Preview a guessed screen coordinate without moving the pointer or clicking: capture a zoomed crop centered on (x, y) and draw a red crosshair at that point. Use it to confirm a target coordinate before x11_click.',
+    parameters: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['x', 'y'],
+      properties: {
+        x: { type: 'integer', description: 'Guessed screen pixel X.' },
+        y: { type: 'integer', description: 'Guessed screen pixel Y.' },
+        size: { type: 'integer', default: 240, description: 'Optional square crop size in screen pixels, 64 to 1024 (default 240).' },
+      },
+    },
+    output: {
+      schema: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['screenWidth', 'screenHeight', 'region', 'target', 'image'],
+        properties: {
+          screenWidth: { type: 'integer' },
+          screenHeight: { type: 'integer' },
+          region: RECT_SCHEMA,
+          target: {
+            type: 'object',
+            additionalProperties: false,
+            required: ['x', 'y'],
+            properties: { x: { type: 'integer' }, y: { type: 'integer' } },
+          },
+          image: IMAGE_SCHEMA,
+        },
+      },
+      render: (_args, value) => [textBlock(formatPreview(value)), imageBlock(value.image)],
+    },
+    isConcurrencySafe: () => true,
+    async execute(args, exec) {
+      const ffmpeg = requireExecutable('ffmpeg')
+      const screen = await getGeometry(exec.signal)
+      const targetX = integerArg(args.x, 'x')
+      const targetY = integerArg(args.y, 'y')
+      if (targetX < 0 || targetY < 0 || targetX >= screen.width || targetY >= screen.height) {
+        throw new Error(`target (${targetX}, ${targetY}) is outside the ${screen.width}x${screen.height} screen`)
+      }
+      const size = args.size === undefined ? 240 : integerArg(args.size, 'size')
+      if (size < 64 || size > 1024) throw new Error('size must be between 64 and 1024')
+
+      const cropWidth = Math.min(size, screen.width)
+      const cropHeight = Math.min(size, screen.height)
+      const cropX = Math.min(Math.max(0, targetX - Math.floor(cropWidth / 2)), screen.width - cropWidth)
+      const cropY = Math.min(Math.max(0, targetY - Math.floor(cropHeight / 2)), screen.height - cropHeight)
+      const relX = targetX - cropX
+      const relY = targetY - cropY
+      const arm = 16
+      const thickness = 2
+      const horizontalX = Math.max(0, relX - arm)
+      const horizontalY = Math.max(0, relY - 1)
+      const horizontalW = Math.max(1, Math.min(cropWidth - horizontalX, arm * 2 + 1))
+      const horizontalH = Math.max(1, Math.min(thickness, cropHeight - horizontalY))
+      const verticalX = Math.max(0, relX - 1)
+      const verticalY = Math.max(0, relY - arm)
+      const verticalW = Math.max(1, Math.min(thickness, cropWidth - verticalX))
+      const verticalH = Math.max(1, Math.min(cropHeight - verticalY, arm * 2 + 1))
+      const crosshair = [
+        `drawbox=x=${horizontalX}:y=${horizontalY}:w=${horizontalW}:h=${horizontalH}:color=red@1:t=fill`,
+        `drawbox=x=${verticalX}:y=${verticalY}:w=${verticalW}:h=${verticalH}:color=red@1:t=fill`,
+      ].join(',')
+
+      const display = getDisplay()
+      const input = `${display}+${cropX},${cropY}`
+      const { stdout } = await runFile(ffmpeg, [
+        '-hide_banner',
+        '-loglevel', 'error',
+        '-f', 'x11grab',
+        '-draw_mouse', '0',
+        '-video_size', `${cropWidth}x${cropHeight}`,
+        '-i', input,
+        '-frames:v', '1',
+        '-vf', crosshair,
+        '-f', 'image2pipe',
+        '-vcodec', 'png',
+        'pipe:1',
+      ], { signal: exec.signal, binary: true })
+      if (stdout.length === 0) throw new Error('ffmpeg produced no preview data')
+
+      const attachments = ctx.get('attachments')
+      if (attachments === undefined) throw new Error('the attachment service is not available; cannot return the preview')
+      const ref = await attachments.saveImage({
+        data: stdout,
+        mediaType: 'image/png',
+        name: 'preview.png',
+      })
+      return {
+        screenWidth: screen.width,
+        screenHeight: screen.height,
+        region: { x: cropX, y: cropY, width: cropWidth, height: cropHeight },
+        target: { x: targetX, y: targetY },
+        image: imageMeta(ref),
+      }
     },
   })
 

@@ -6,7 +6,10 @@
 
 - `x11_environment` — 检查 `ffmpeg`/`xdotool`、X11 会话、`DISPLAY`、屏幕尺寸以及已注册的 computer-use provider。
 - `x11_screenshot` — 用 `ffmpeg -f x11grab` 截取整屏或屏幕像素区域，并返回图像。
+- `x11_preview` — 用局部放大图和红色十字准星预览猜测的屏幕坐标；不移动鼠标、不点击。
 - `x11_move`、`x11_click`、`x11_type`、`x11_key`、`x11_scroll` — 通过 `xdotool` 发送鼠标和键盘输入。
+
+对较小的目标，使用带 `region` 的截图，并在点击前用 `x11_preview` 确认猜测坐标。
 
 ## 安装
 
@@ -24,7 +27,7 @@ dsh plugin --profile web add github:Easylife666666/dsh-x11-desktop-use
 dsh plugin --profile web add github:Easylife666666/dsh-x11-desktop-use#v0.1.1-alpha
 ```
 
-该 bundle 挂载 `@deepseek-ai/dsh-computer-use`，在该服务中注册 `x11-desktop-use` provider，并注册 `x11-desktop-use` 技能；技能描述了“检查 → 截图 → 操作 → 验证”的循环、坐标换算、安全规则，以及工具不可用时的 shell 回退方式。
+该 bundle 挂载 `@deepseek-ai/dsh-computer-use`，在该服务中注册 `x11-desktop-use` provider，并注册 `x11-desktop-use` 技能；技能描述了“检查 → 截图 → 预览 → 操作 → 验证”的循环、坐标换算、安全规则，以及工具不可用时的 shell 回退方式。
 
 不支持 Wayland，原因是 `xdotool` 只支持 X11；技能会指示 agent 停下来向用户说明，而不是尝试不可靠的输入。
 
