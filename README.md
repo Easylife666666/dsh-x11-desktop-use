@@ -1,3 +1,5 @@
+English | [中文](README.zh.md)
+
 # X11 Desktop Use
 
 A Harness Host bundle that gives the agent first-class desktop tools for an X11 session. It is deliberately X11-only: it captures the screen with `ffmpeg -f x11grab` and sends input through `xdotool`.
