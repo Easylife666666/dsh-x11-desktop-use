@@ -2,7 +2,7 @@ English | [中文](README.zh.md)
 
 # X11 Desktop Use
 
-A Harness Host bundle that gives the agent first-class desktop tools for an X11 session. It is deliberately X11-only: it captures the screen with `ffmpeg -f x11grab` and sends input through `xdotool`.
+**A DSH plugin for X11 desktop automation.** It gives an agent a set of `x11_*` tools: capture the screen with `ffmpeg -f x11grab`, send mouse and keyboard input with `xdotool`, and verify each action with a fresh screenshot. It is deliberately X11-only.
 
 - `x11_environment` — checks `ffmpeg`/`xdotool`, the X11 session, `DISPLAY`, screen size, and the registered computer-use provider.
 - `x11_screenshot` — captures the screen or a screen-pixel region with `ffmpeg -f x11grab` and returns the image.
