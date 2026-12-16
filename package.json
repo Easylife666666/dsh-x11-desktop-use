@@ -1,0 +1,29 @@
+{
+  "name": "@local/x11-desktop-use",
+  "version": "1.0.0",
+  "private": true,
+  "description": "X11-only desktop tools (ffmpeg screenshots and xdotool mouse/keyboard input) with a bundled skill",
+  "type": "module",
+  "dependencies": {
+    "@deepseek-ai/dsh-computer-use": "0.2.1-rc.2"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./skill/SKILL.md": "./skill/SKILL.md"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "skill/SKILL.md",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

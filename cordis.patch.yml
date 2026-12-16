@@ -1,0 +1,5 @@
+- insert:
+    - id: computer-use
+      name: '@deepseek-ai/dsh-computer-use'
+    - id: x11-desktop-use
+      name: '@local/x11-desktop-use'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "X11 Desktop Use",
+    "description": "X11-only desktop tools using ffmpeg screenshots and xdotool mouse/keyboard input."
+  }
+}

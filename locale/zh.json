@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "X11 桌面操作",
+    "description": "仅在 X11 下使用的桌面工具：ffmpeg 截图与 xdotool 键鼠输入，附带 X11 技能。"
+  }
+}
