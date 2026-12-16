@@ -26,6 +26,6 @@ dsh plugin --profile web add github:Easylife666666/dsh-x11-desktop-use#v0.1.1-al
 
 The bundle mounts `@deepseek-ai/dsh-computer-use`, registers the `x11-desktop-use` provider in that service, and registers an `x11-desktop-use` skill that describes the check → screenshot → act → verify loop, the coordinate mapping, safety rules, and a shell fallback for when the tools are unavailable.
 
-Wayland is unsupported: the skill instructs the agent to stop and explain this to the user instead of attempting unreliable input.
+Wayland is unsupported because `xdotool` only supports X11. The skill instructs the agent to stop and explain this to the user instead of attempting unreliable input.
 
 Requires `ffmpeg` and `xdotool` on `PATH` and a working `DISPLAY`. The tools return images through the Harness attachment service.

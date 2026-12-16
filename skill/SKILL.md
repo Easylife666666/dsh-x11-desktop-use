@@ -21,7 +21,7 @@ xdotool getdisplaygeometry
 判定规则：
 
 - `ok: true`（两个命令都存在、`XDG_SESSION_TYPE=x11`、`DISPLAY` 可用、能取到屏幕尺寸）：组件有效，开始操作。
-- Wayland（`sessionType=wayland` 或 `WAYLAND_DISPLAY` 非空）：**停止**，向用户说明本方案基于 X11 的 `ffmpeg -f x11grab` + `xdotool`，原生 Wayland 下不可靠；请用户确认是否切换到 X11/XWayland 或改用其他方案。不要假装能够操作。
+- Wayland（`sessionType=wayland` 或 `WAYLAND_DISPLAY` 非空）：**停止**，向用户说明本方案依赖 `xdotool`，而 `xdotool` 只支持 X11；请用户确认是否切换到 X11/XWayland 或改用其他方案。不要假装能够操作。
 - ffmpeg 或 xdotool 缺失：停止并报告缺哪个；不要擅自安装软件（需要先征得用户同意）。
 - 没有 `DISPLAY` 或取不到屏幕尺寸：停止并报告实际值，不要盲试。
 - `XDG_SESSION_TYPE` 未设置且 `WAYLAND_DISPLAY` 为空、`getdisplaygeometry` 成功：可按 X11 处理。
