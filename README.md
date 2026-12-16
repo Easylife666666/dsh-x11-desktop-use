@@ -6,6 +6,22 @@ A Harness Host bundle that gives the agent first-class desktop tools for an X11 
 - `x11_screenshot` — captures the screen or a screen-pixel region with `ffmpeg -f x11grab` and returns the image.
 - `x11_move`, `x11_click`, `x11_type`, `x11_key`, `x11_scroll` — emit mouse and keyboard input through `xdotool`.
 
+## Install
+
+Requires DSH `>=0.2.1-rc.2 <0.3.0` (0.2.x), plus `ffmpeg` and `xdotool` on `PATH` and a working X11 `DISPLAY`. Replace `web` with your profile name.
+
+From GitHub:
+
+```bash
+dsh plugin --profile web add github:Easylife666666/x11-desktop-use
+```
+
+To pin the current alpha:
+
+```bash
+dsh plugin --profile web add github:Easylife666666/x11-desktop-use#v0.1.0-alpha
+```
+
 The bundle mounts `@deepseek-ai/dsh-computer-use`, registers the `x11-desktop-use` provider in that service, and registers an `x11-desktop-use` skill that describes the check → screenshot → act → verify loop, the coordinate mapping, safety rules, and a shell fallback for when the tools are unavailable.
 
 Wayland is unsupported: the skill instructs the agent to stop and explain this to the user instead of attempting unreliable input.
