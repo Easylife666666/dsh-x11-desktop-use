@@ -1,6 +1,6 @@
 {
   "name": "@local/x11-desktop-use",
-  "version": "0.1.0-alpha",
+  "version": "0.1.1-alpha",
   "private": true,
   "description": "X11-only desktop tools (ffmpeg screenshots and xdotool mouse/keyboard input) with a bundled skill",
   "license": "MIT",
@@ -23,11 +23,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Easylife666666/x11-desktop-use.git"
+    "url": "git+https://github.com/Easylife666666/dsh-x11-desktop-use.git"
   },
-  "homepage": "https://github.com/Easylife666666/x11-desktop-use#readme",
+  "homepage": "https://github.com/Easylife666666/dsh-x11-desktop-use#readme",
   "bugs": {
-    "url": "https://github.com/Easylife666666/x11-desktop-use/issues"
+    "url": "https://github.com/Easylife666666/dsh-x11-desktop-use/issues"
   },
   "dependencies": {
     "@deepseek-ai/dsh-computer-use": "0.2.1-rc.2"

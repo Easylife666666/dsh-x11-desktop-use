@@ -15,13 +15,13 @@ Requires DSH `>=0.2.1-rc.2 <0.3.0` (0.2.x), plus `ffmpeg` and `xdotool` on `PATH
 From GitHub:
 
 ```bash
-dsh plugin --profile web add github:Easylife666666/x11-desktop-use
+dsh plugin --profile web add github:Easylife666666/dsh-x11-desktop-use
 ```
 
 To pin the current alpha:
 
 ```bash
-dsh plugin --profile web add github:Easylife666666/x11-desktop-use#v0.1.0-alpha
+dsh plugin --profile web add github:Easylife666666/dsh-x11-desktop-use#v0.1.1-alpha
 ```
 
 The bundle mounts `@deepseek-ai/dsh-computer-use`, registers the `x11-desktop-use` provider in that service, and registers an `x11-desktop-use` skill that describes the check → screenshot → act → verify loop, the coordinate mapping, safety rules, and a shell fallback for when the tools are unavailable.
