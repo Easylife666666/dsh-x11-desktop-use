@@ -2,7 +2,7 @@
 
 # X11 桌面操作
 
-**一个用于 X11 桌面自动化的 DSH 插件。** 它给 agent 一组 `x11_*` 工具：用 `ffmpeg -f x11grab` 截屏、用 `xdotool` 发送鼠键输入，并在每次操作后重新截图验证。它只支持 X11。
+**一个用于 X11 桌面自动化的 DSH 插件。** 它给 agent 一组 `x11_*` 工具：用 `ffmpeg -f x11grab` 截屏、用 `xdotool` 发送鼠键输入，并在每次操作后重新截图验证。它只支持 X11。Wayland 请使用配套的 [dsh-wayland-desktop-use](https://github.com/Easylife666666/dsh-wayland-desktop-use) 插件。
 
 - `x11_environment` — 检查 `ffmpeg`/`xdotool`、X11 会话、`DISPLAY`、屏幕尺寸以及已注册的 computer-use provider。
 - `x11_screenshot` — 用 `ffmpeg -f x11grab` 截取整屏或屏幕像素区域，并返回图像。
